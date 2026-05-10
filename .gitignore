@@ -1,0 +1,67 @@
+# Compiled Java class files
+*.class
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# VS Code
+.vscode/
+*.code-workspace
+.history/
+
+# IntelliJ IDEA (если случайно попадёт)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse (на всякий случай)
+.project
+.classpath
+.settings/
+bin/
+
+# NetBeans
+nbproject/
+nb-configuration.xml
+build/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+*.log.gz
+
+# Swing specific (runtime generated files)
+*.swp
+*.swo
+*~
+
+# Secret files
+*.properties.secret
+*.key
+application-secret.properties
+
+# Maven local repository (редко нужно исключать)
+# ~/.m2/repository — лучше игнорировать глобально
+
+# VS Code specific Java settings
+.settings/
+.factorypath
+.project
+.classpath
+
+# Formatter temp files
+*.tmp
