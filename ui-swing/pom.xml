@@ -24,7 +24,7 @@
         </dependency>
         <dependency>
             <groupId>com.minesweeper</groupId>
-            <artifactId>minesweeper-field-voronoi</artifactId>
+            <artifactId>minesweeper-fields</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>

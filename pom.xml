@@ -14,7 +14,7 @@
 
     <modules>
         <module>core</module>
-        <module>field-voronoi</module>
+        <module>fields</module>
         <module>ui-swing</module>
         <module>app</module>
     </modules>

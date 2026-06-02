@@ -11,7 +11,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>minesweeper-field-voronoi</artifactId>
+    <artifactId>minesweeper-fields</artifactId>
     <packaging>jar</packaging>
 
     <name>Minesweeper Field Voronoi</name>

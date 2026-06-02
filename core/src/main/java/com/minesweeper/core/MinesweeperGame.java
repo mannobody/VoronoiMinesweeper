@@ -21,6 +21,7 @@ public class MinesweeperGame {
     private GameState state;
     private int revealedCount;
     private int flagCount;
+    private long startTimeMs;
 
     public MinesweeperGame(GameBoard board, int totalMines) {
         this.board = board;
@@ -36,11 +37,27 @@ public class MinesweeperGame {
             return;
         }
 
+        GameCell firstCell = board.getCell(firstClickId);
+        Set<Integer> excludedIds = new HashSet<>();
+        excludedIds.add(firstClickId);
+        for (GameCell neighbor : board.getNeighbors(firstCell)) {
+            excludedIds.add(neighbor.getId());
+        }
+
         List<Integer> candidates = new ArrayList<>();
         for (int i = 0; i < board.getTotalCells(); i++) {
-            if (i != firstClickId) {
+            if (!excludedIds.contains(i)) {
                 candidates.add(i);
             }
+        }
+
+        if (candidates.size() < totalMines) {
+            for (int excludedId : excludedIds) {
+                if (excludedId != firstClickId && candidates.size() < totalMines) {
+                    candidates.add(excludedId);
+                }
+            }
+            logger.warn("Not enough safe cells, some mines placed near first click");
         }
 
         Collections.shuffle(candidates, new Random());
@@ -50,6 +67,8 @@ public class MinesweeperGame {
 
         GameInitializer.initialize(board, mineIds);
         state = GameState.IN_PROGRESS;
+        startTimeMs = System.currentTimeMillis();
+        
         logger.info("Game started. {} mines placed. First click: {}", totalMines, firstClickId);
     }
 
@@ -103,6 +122,43 @@ public class MinesweeperGame {
             state = GameState.WON;
             logger.info("Game won. Revealed: {}/{}", revealedCount, totalCells);
         }
+    }
+    public void chord(int cellId) {
+        if (state != GameState.IN_PROGRESS) {
+            return;
+        }
+
+        GameCell cell = board.getCell(cellId);
+        if (cell == null || !cell.isRevealed() || cell.getAdjacentMinesCount() == 0) {
+            return;
+        }
+
+        int flaggedNeighbors = 0;
+        Collection<GameCell> neighbors = board.getNeighbors(cell);
+        for (GameCell neighbor : neighbors) {
+            if (neighbor.isFlagged()) {
+                flaggedNeighbors++;
+            }
+        }
+
+        if (flaggedNeighbors != cell.getAdjacentMinesCount()) {
+            return;
+        }
+
+        for (GameCell neighbor : neighbors) {
+            if (!neighbor.isFlagged() && !neighbor.isRevealed()) {
+                reveal(neighbor.getId());
+            }
+        }
+    }
+
+    public void startTimer() {
+        startTimeMs = System.currentTimeMillis();
+    }
+
+    public double getElapsedSeconds() {
+        if (state == GameState.NOT_STARTED) return 0;
+        return (System.currentTimeMillis() - startTimeMs) / 1000.0;
     }
 
     public void revealAllMines() {
